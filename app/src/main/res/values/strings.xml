@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cairn</string>
+    <string name="root_path">/</string>
+    <string name="empty_folder">Empty folder</string>
+    <string name="action_search">Search</string>
+    <string name="action_new">New</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_more">More</string>
+    <string name="stub_toast">%1$s is not implemented yet</string>
+    <string name="error_listing">Cannot open folder: %1$s</string>
+    <string name="meta_folder">Folder</string>
+    <string name="meta_separator">" · "</string>
+</resources>

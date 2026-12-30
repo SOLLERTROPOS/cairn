@@ -1,0 +1,36 @@
+#!/bin/sh
+# Linker driver for cross-compiling cairn-core to Android arm64 (minSdk 26) with Zig.
+#
+# Zig does not ship Android's bionic libc, so we link against minimal stub shared
+# libraries carrying the real sonames (libc.so, libm.so, libdl.so). Undefined
+# libc symbols are resolved from the device's libraries at load time.
+set -eu
+
+ZIG="${ZIG:-zig}"
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+STUB_DIR="$SCRIPT_DIR/../target/android-stubs"
+
+mkdir -p "$STUB_DIR"
+for lib in c m dl; do
+    stub="$STUB_DIR/lib$lib.so"
+    if [ ! -f "$stub" ]; then
+        echo "int __cairn_stub_$lib;" | "$ZIG" cc -target aarch64-linux-android.26 \
+            -nostdlib -shared -Wl,-soname,"lib$lib.so" -x c - -o "$stub"
+    fi
+done
+
+for arg do
+    shift
+    case "$arg" in
+        # rustc passes this GCC-only flag for Android targets; clang/zig cc rejects it.
+        -mfix-cortex-a53-843419) continue ;;
+        # Replace rustc's -l flags with the stub libraries added below.
+        -l*) continue ;;
+        -Wl,--as-needed) continue ;;
+    esac
+    set -- "$@" "$arg"
+done
+
+exec "$ZIG" cc -target aarch64-linux-android.26 -nostdlib "$@" \
+    -Wl,--no-as-needed "$STUB_DIR/libdl.so" "$STUB_DIR/libm.so" "$STUB_DIR/libc.so" \
+    -Wl,--as-needed

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/path_bar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/surface"
+        android:ellipsize="start"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:singleLine="true"
+        android:text="@string/root_path"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/file_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="@color/divider"
+            android:dividerHeight="1dp"
+            android:scrollbarStyle="outsideOverlay" />
+
+        <TextView
+            android:id="@+id/empty_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/empty_folder"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <LinearLayout
+        android:id="@+id/action_bar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/surface"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/action_search"
+            style="@style/ActionButton">
+
+            <ImageView
+                style="@style/ActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_search" />
+
+            <TextView
+                style="@style/ActionLabel"
+                android:text="@string/action_search" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/action_new"
+            style="@style/ActionButton">
+
+            <ImageView
+                style="@style/ActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_add" />
+
+            <TextView
+                style="@style/ActionLabel"
+                android:text="@string/action_new" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/action_sort"
+            style="@style/ActionButton">
+
+            <ImageView
+                style="@style/ActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_sort" />
+
+            <TextView
+                style="@style/ActionLabel"
+                android:text="@string/action_sort" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/action_more"
+            style="@style/ActionButton">
+
+            <ImageView
+                style="@style/ActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_more" />
+
+            <TextView
+                style="@style/ActionLabel"
+                android:text="@string/action_more" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
